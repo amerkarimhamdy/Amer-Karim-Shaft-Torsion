@@ -5,11 +5,11 @@
 function ok(o,p,html){o.dir='rtl';o.className='out';o.innerHTML=html;p.dir='rtl';p.className='';}
 function bad(o,p,msg){o.dir='rtl';o.className='out bad';o.textContent=msg;p.textContent='';}
 const f1=[g('t1'),g('d1')],o1=g('out1'),n1=g('note1');
-function c1(){try{const r=ShaftLab.shear(f1[0].value,f1[1].value);ok(o1,n1,'إجهاد القص عند السطح <span class="ltr">'+ShaftLab.fmt(r.tauMPa)+' MPa</span>.');n1.innerHTML='العزم القطبي <span class="ltr">'+ShaftLab.fmt(r.polar)+' m⁴</span>، ونصف القطر <span class="ltr">'+ShaftLab.fmt(r.radius*1000)+' mm</span>.';}catch(e){bad(o1,n1,e.message);}}
+function c1(){try{const r=ShaftLab.shear(f1[0].value,f1[1].value);ok(o1,n1,'إجهاد القص عند السطح <span class="ltr">'+ShaftLab.fmt(r.tauMPa)+' MPa</span>.');n1.innerHTML='العزم القطبي <span class="ltr">'+ShaftLab.fmt(r.polar*1e12)+' mm⁴</span>، ونصف القطر <span class="ltr">'+ShaftLab.fmt(r.radius*1000)+' mm</span>.';}catch(e){bad(o1,n1,e.message);}}
 const f2=[g('t2'),g('a2')],o2=g('out2'),n2=g('note2');
-function c2(){try{const r=ShaftLab.diameter(f2[0].value,f2[1].value);ok(o2,n2,'القطر اللازم <span class="ltr">'+ShaftLab.fmt(r.millimetres)+' mm</span>.');n2.innerHTML='العزم القطبي عند هذا القطر <span class="ltr">'+ShaftLab.fmt(r.polar)+' m⁴</span>، والقطر بالمتر <span class="ltr">'+ShaftLab.fmt(r.diameter)+' m</span>.';}catch(e){bad(o2,n2,e.message);}}
+function c2(){try{const r=ShaftLab.diameter(f2[0].value,f2[1].value);ok(o2,n2,'القطر اللازم <span class="ltr">'+ShaftLab.fmt(r.millimetres)+' mm</span>.');n2.innerHTML='العزم القطبي عند هذا القطر <span class="ltr">'+ShaftLab.fmt(r.polar*1e12)+' mm⁴</span>، والقطر بالمتر <span class="ltr">'+ShaftLab.fmt(r.diameter)+' m</span>.';}catch(e){bad(o2,n2,e.message);}}
 const f3=[g('t3'),g('l3'),g('d3'),g('g3')],o3=g('out3'),n3=g('note3');
-function c3(){try{const r=ShaftLab.twist(f3[0].value,f3[1].value,f3[2].value,f3[3].value);ok(o3,n3,'زاوية اللي <span class="ltr">'+ShaftLab.fmt(r.degrees)+'°</span>.');n3.innerHTML='بالراديان <span class="ltr">'+ShaftLab.fmt(r.radians)+' rad</span>، والعزم القطبي <span class="ltr">'+ShaftLab.fmt(r.polar)+' m⁴</span>.';}catch(e){bad(o3,n3,e.message);}}
+function c3(){try{const r=ShaftLab.twist(f3[0].value,f3[1].value,f3[2].value,f3[3].value);ok(o3,n3,'زاوية اللي <span class="ltr">'+ShaftLab.fmt(r.degrees)+'°</span>.');n3.innerHTML='بالراديان <span class="ltr">'+ShaftLab.fmt(r.radians)+' rad</span>، والعزم القطبي <span class="ltr">'+ShaftLab.fmt(r.polar*1e12)+' mm⁴</span>.';}catch(e){bad(o3,n3,e.message);}}
 const s1=f1.map(i=>i.value),s2=f2.map(i=>i.value),s3=f3.map(i=>i.value);
 f1.forEach(i=>i.addEventListener('input',c1));f2.forEach(i=>i.addEventListener('input',c2));f3.forEach(i=>i.addEventListener('input',c3));
 g('reset1').addEventListener('click',()=>{f1.forEach((i,k)=>i.value=s1[k]);c1();});
